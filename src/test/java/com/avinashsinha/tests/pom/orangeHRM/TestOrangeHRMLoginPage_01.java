@@ -1,6 +1,8 @@
 package com.avinashsinha.tests.pom.orangeHRM;
 
 import com.avinashsinha.base.CommonToAllTest;
+import com.avinashsinha.listeners.RetryAnalyzer;
+import com.avinashsinha.listeners.ScreenshotListeners;
 import com.avinashsinha.pages.pageObjectModel.orangeHRM.EmployeeListHomePage;
 import com.avinashsinha.pages.pageObjectModel.orangeHRM.LoginPage;
 import com.avinashsinha.utils.PropertiesReader;
@@ -9,11 +11,14 @@ import io.qameta.allure.Owner;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import static com.avinashsinha.driver.DriverManager.getDriver;
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Listeners(ScreenshotListeners.class)
+@Test(retryAnalyzer = RetryAnalyzer.class)
 public class TestOrangeHRMLoginPage_01 extends CommonToAllTest {
 
     private static final Logger LOGGER = LogManager.getLogger(TestOrangeHRMLoginPage_01.class);
@@ -29,6 +34,7 @@ public class TestOrangeHRMLoginPage_01 extends CommonToAllTest {
         loginOrangeHRMPage.loginToOrangeHRMCreds(PropertiesReader.readKey("ohr_username"), PropertiesReader.readKey("ohr_password"));
 
         EmployeeListHomePage employeeListHomePage = new EmployeeListHomePage(getDriver());
+
         String loggedInUserName = employeeListHomePage.loggedInUserName();
 
         LOGGER.info("Finishing the TestCases Page Object Model");
